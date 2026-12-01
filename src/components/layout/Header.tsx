@@ -7,8 +7,12 @@ import { NAV_LINKS } from "@/constants/navigation";
 
 export default function Header() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
-
+  // Pages that start with a full-screen photo: the navbar floats over them
+  // Dark pages: black background, so the navbar uses white text over them
+  const isDark = pathname === "/about";
+// Pages that start with a full-screen section: the navbar floats over them
+  const isHome =
+  pathname === "/" || pathname.startsWith("/portfolio/") || isDark;
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -36,7 +40,7 @@ export default function Header() {
   // Solid cream bar: after scrolling, or on any page that isn't the home page
   const solid = scrolled || !isHome;
   // White text: floating over the hero, or when the dark mobile menu is open
-  const light = (isHome && !scrolled) || menuOpen;
+  const light = (isHome && !scrolled) || menuOpen || isDark;
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -46,8 +50,10 @@ export default function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           solid && !menuOpen
-            ? "border-b border-ink-100/80 bg-paper/65 backdrop-blur-md"
-            : "border-b border-transparent bg-transparent"
+        ? isDark
+          ? "border-b border-white/10 bg-black/70 backdrop-blur-md"
+          : "border-b border-ink-100/80 bg-paper/85 backdrop-blur-md"
+        : "border-b border-transparent bg-transparent"
         }`}
       >
         {/* Soft dark fade so white text stays readable over the photo */}

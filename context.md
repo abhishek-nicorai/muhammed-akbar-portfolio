@@ -123,3 +123,25 @@
 ## 3. Latest Update
 - Created `src/constants/about.ts` holding artist intro statements and location stamps.
 - Built responsive 2-column `AboutPreview.tsx` featuring portrait image hover states and 3-line editorial narrative.
+
+
+
+# Project Context: Muhammed Akbar Portfolio
+
+## 1. Project Status
+- Phase: Phase 3 - Dedicated Pages (About Page Construction)
+- Active Task: About Page Initialized with Full Black Minimalist Hero Text
+- Status: Ready for Next About Page Component
+
+## 2. Implementation Checklist
+### About Page Components:
+- [x] 1. Minimalist Editorial Quote Hero on Pure Black (`AboutHeroText.tsx`)
+- [ ] 2. Bio & Portrait Section
+- [ ] 3. Philosophy & Colorist Approach
+- [ ] 4. Gear & Camera Setup List
+- [ ] 5. About Page Booking CTA
+
+## 3. Latest Update
+- Created `/about` page route wrapped in pure black background styling.
+- Built `AboutHeroText.tsx` matching the reference minimalist typography and underlined link.
+- Updated `Header.tsx` with dynamic path detection to render seamlessly in dark mode on `/about`.
