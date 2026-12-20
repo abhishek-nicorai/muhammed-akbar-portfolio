@@ -166,3 +166,25 @@
 ## 3. Latest Update
 - Implemented `AboutQuoteBanner.tsx` featuring a darkened framed candid background photo with centered editorial quote overlay.
 - Added italicized, underlined emphasis on the highlighted daughter/personal quote.
+
+
+# Project Context: Muhammed Akbar Portfolio
+
+## 1. Project Status
+- Phase: Phase 3 - Dedicated Pages (Experience Page Construction)
+- Active Task: ExperienceHero Block Completed with Colorist Craft Narrative
+- Status: Ready for Next Experience Page Component
+
+## 2. Implementation Checklist
+### Pages Completed:
+- [x] Homepage (Hero, Editorial Collage, Featured Slider, Portfolio Grid, Color Grading Slider, About Preview, Inquiry CTA)
+- [x] Dynamic Story Gallery Route (`/portfolio/[slug]`)
+- [x] Full Black About Page (Quote Hero, Conversational Bio, Standing Portrait, Framed Quote Banner)
+- [x] Contact Page (Inquiry Form & 8-Photo Instagram Grid)
+- [x] Experience Page:
+  - [x] Opening Editorial Narrative with Color Grading Craft (`ExperienceHero.tsx`)
+
+## 3. Latest Update
+- Created `/experience` page route.
+- Implemented `ExperienceHero.tsx` pairing towering vertical photography with bespoke storytelling on colorist care and skin tone fidelity.
+- Added "Experience" to the global navigation bar.
