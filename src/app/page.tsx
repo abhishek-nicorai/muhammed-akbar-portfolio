@@ -5,6 +5,7 @@ import AboutPreview from "@/components/home/AboutPreview";
 import InquiryCTA from "@/components/home/InquiryCTA";
 import PortfolioPreview from "@/components/home/PortfolioPreview";
 import EditorialCollage from "@/components/home/EditorialCollage";
+import RandomGallery from "@/components/home/RandomGallery";
 
 
 export default function Home() {
@@ -12,8 +13,9 @@ export default function Home() {
     <main className="w-full">
       {/* <Hero /> */}
       <EditorialCollage />
-      <PortfolioPreview />
-      <FeaturedSlider />
+      <RandomGallery />
+      {/* <PortfolioPreview />
+      <FeaturedSlider /> */}
       {/* <ColorGradingTeaser /> */}
       <AboutPreview />
       <InquiryCTA />

@@ -16,7 +16,7 @@ export interface EditorialCollageData {
 
 export const EDITORIAL_COLLAGE_DATA: EditorialCollageData = {
   subheadingLine1: "AUTHENTIC & DOCUMENTARY",
-  subheadingLine2: "KERALA WEDDING PHOTOGRAPHER & COLORIST",
+  subheadingLine2: "WEDDING PHOTOGRAPHER & COLORIST",
   headlinePart1: "Crafting moments of ",
   italicWord1: "beauty",
   headlinePart2: ", ",

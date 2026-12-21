@@ -37,7 +37,7 @@ export default function PortfolioPreview() {
             <Link
               key={project.slug}
               href={`/portfolio/${project.slug}`}
-              className="group block lg:[&:nth-child(3n+2)]:translate-y-16"
+              className="group block"
             >
               <div className="reveal relative aspect-[3/4] w-full overflow-hidden bg-ink-100">
                 <Image
