@@ -5,7 +5,7 @@ export const CONTACT_PAGE_DATA = {
   paragraph1:
     "Share a few details about your wedding or your project. Whether you’d like it photographed and graded, or you already have the images and only need the color, we’ll begin with a simple conversation about the look you’re after, how I work, and the pricing. A short note is all it takes, and I’ll reply within 24 to 48 hours.",
   email: "hello@muhammedakbar.com",
-  phone: "+91 98765 43210",
+  phone: "+91 8848218208",
   quoteLine1: "The light will fade,",
   quoteLine2: "The day will pass,",
   quoteLine3: "But the color will remember.",

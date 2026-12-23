@@ -4,7 +4,7 @@ import { NAV_LINKS, SOCIAL_LINKS } from "@/constants/navigation";
 import { HOMEPAGE_CTA } from "@/constants/cta";
 
 // TODO: replace with the real phone number
-const PHONE = { display: "+91 00000 00000", tel: "+910000000000" };
+const PHONE = { display: "+91 8848218208", tel: "+918848218208" };
 
 // Thin line that grows under a link on hover (same idea as the Header)
 const linkLine =
