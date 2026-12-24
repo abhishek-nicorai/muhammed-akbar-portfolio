@@ -10,8 +10,8 @@ export const NAV_LINKS: NavItem[] = [
 
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: "Instagram", href: "https://instagram.com" },
-  { label: "YouTube", href: "https://youtube.com" },
-  { label: "Email", href: "mailto:contact@muhammedakbar.com" },
+  // { label: "YouTube", href: "https://youtube.com" },
+  { label: "Email", href: "mailto:akbaralimm666@gmail.com" },
   { label: "WhatsApp", href: "https://wa.me/91XXXXXXXXXX" },
   { label: "X", href: "https://x.com/yourhandle" },
 ];

@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { sendInquiry } from "@/actions/sendInquiry";
 import { ContactFormData } from "@/types/contact";
 import { CONTACT_PAGE_DATA } from "@/constants/contactPage/contact";
 
@@ -89,12 +90,27 @@ export default function ContactForm() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [website, setWebsite] = useState(""); // spam trap
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handles submission (can link to Web3Forms, Resend, or Formspree)
-    console.log("Inquiry Submitted:", formData);
-    setSubmitted(true);
+    setStatus("sending");
+    setErrorMessage("");
+
+    try {
+      const result = await sendInquiry({ ...formData, website });
+      if (result.ok) {
+        setSubmitted(true);
+      } else {
+        setStatus("error");
+        setErrorMessage(result.error);
+      }
+    } catch {
+      setStatus("error");
+      setErrorMessage("Something went wrong. Please try again in a moment.");
+    }
   };
 
   const handleChange = (
@@ -120,6 +136,18 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8 text-ink-900">
+      {/* Spam trap: hidden from people, bots fill it in */}
+      <input
+        type="text"
+        name="website"
+        value={website}
+        onChange={(e) => setWebsite(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute left-[-9999px] h-0 w-0 opacity-0"
+      />
+
       {/* Your name */}
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-6">
         <div>
@@ -261,23 +289,34 @@ export default function ContactForm() {
       </div>
 
       {/* Submit */}
-      <div className="flex flex-col gap-6 pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-sans text-xs text-ink-500">* Required</p>
-        <button
-          type="submit"
-          className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden border border-ink-900/70 px-9 py-4 font-sans text-xs font-medium uppercase tracking-[0.3em] text-ink-900 transition-colors duration-500 hover:text-paper sm:w-auto"
-        >
-          {/* Fill that slides up on hover */}
-          <span
-            aria-hidden
-            className="absolute inset-0 translate-y-full bg-ink-900 transition-transform duration-500 ease-out group-hover:translate-y-0"
-          />
-          <span className="relative">Send Inquiry</span>
-          <ArrowUpRight
-            size={14}
-            className="relative transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
-        </button>
+      <div className="pt-4">
+        {status === "error" && (
+          <p role="alert" className="mb-6 font-sans text-sm text-red-700">
+            {errorMessage}
+          </p>
+        )}
+
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-sans text-xs text-ink-500">* Required</p>
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden border border-ink-900/70 px-9 py-4 font-sans text-xs font-medium uppercase tracking-[0.3em] text-ink-900 transition-colors duration-500 hover:text-paper disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          >
+            {/* Fill that slides up on hover */}
+            <span
+              aria-hidden
+              className="absolute inset-0 translate-y-full bg-ink-900 transition-transform duration-500 ease-out group-hover:translate-y-0"
+            />
+            <span className="relative">
+              {status === "sending" ? "Sending…" : "Send Inquiry"}
+            </span>
+            <ArrowUpRight
+              size={14}
+              className="relative transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </button>
+        </div>
       </div>
     </form>
   );

@@ -52,6 +52,12 @@ const SOCIAL_ICONS: Record<string, ReactNode> = {
       <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
     </svg>
   ),
+  email: (
+  <svg {...strokeProps}>
+    <rect x="2" y="4" width="20" height="16" rx="2" />
+    <path d="m22 7-9 6a2 2 0 0 1-2 0L2 7" />
+  </svg>
+),
   youtube: (
     <svg {...strokeProps}>
       <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />

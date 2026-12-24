@@ -14,5 +14,5 @@ export const HOMEPAGE_CTA: CTAData = {
     "Whether an intimate backwater vows exchange in Kerala or a grand destination celebration across the globe, let us document and grade your moments with timeless artistry.",
   buttonText: "Inquire & Check Availability",
   buttonLink: "/contact",
-  directEmail: "contact@muhammedakbar.com",
+  directEmail: "akbaralimm666@gmail.com",
 };
